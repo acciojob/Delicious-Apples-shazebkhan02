@@ -63,6 +63,85 @@
 			</div>
 		</div>
 	</section>
+	<section class="product__details">
+        <h1 id="product-title">Delicious Apples</h1>
+        <p class="product-code">CODE: 45999</p>
+
+        <div class="price">
+            <span>R$</span> <strong>7.93</strong>
+        </div>
+
+        <div class="variant">
+            <h3>SELECT A COLOR</h3>
+            <ul>
+                <li>
+                    <button class="color-option selected" data-color="Green"
+                            aria-label="Select green apple">
+                        <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302064/codepen/delicious-apples/green-apple2.png" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="color-option" data-color="Yellow"
+                            aria-label="Select yellow apple">
+                        <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302752/codepen/delicious-apples/yellow-apple.png" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="color-option" data-color="Orange"
+                            aria-label="Select orange apple">
+                        <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302427/codepen/delicious-apples/orange-apple.png" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="color-option" data-color="Red"
+                            aria-label="Select red apple">
+                        <img src="https://res.cloudinary.com/john-mantas/image/upload/v1537302285/codepen/delicious-apples/red-apple.png" alt="">
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="description">
+            <h3>BENEFITS</h3>
+            <ul>
+                <li>Apples are nutritious</li>
+                <li>Apples may be good for weight loss</li>
+                <li>Apples may be good for bone health</li>
+                <li>They're linked to a lower risk of diabetes</li>
+            </ul>
+        </div>
+
+        <button class="add-to-cart" type="button">ADD TO CART</button>
+    </section>
+</main>
+
+<script>
+    const mainApple = document.getElementById("main-apple");
+    const colorOptions = document.querySelectorAll(".color-option");
+    const albumImages = document.querySelectorAll(".photo-album img");
+
+    function selectApple(color, imageSrc) {
+        mainApple.src = imageSrc;
+        mainApple.alt = color + " apple";
+
+        colorOptions.forEach(function (button) {
+            button.classList.toggle("selected", button.dataset.color === color);
+        });
+    }
+
+    colorOptions.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const image = button.querySelector("img");
+            selectApple(button.dataset.color, image.src);
+        });
+    });
+
+    albumImages.forEach(function (image) {
+        image.addEventListener("click", function () {
+            selectApple(image.dataset.color, image.src);
+        });
+    });
+</script>
 </body>
 
 </html>
